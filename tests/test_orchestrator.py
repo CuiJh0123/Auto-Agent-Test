@@ -37,7 +37,7 @@ def test_orchestrator_returns_results_for_all_agents(tmp_path):
     assert set(results.keys()) == set(AGENT_ORDER)
 
 
-def test_orchestrator_all_results_not_implemented(tmp_path):
+def test_orchestrator_results_shape(tmp_path):
     project = tmp_path / "TestProject"
     project.mkdir()
     ctx = TestRunContext(project_root=project)
@@ -46,8 +46,10 @@ def test_orchestrator_all_results_not_implemented(tmp_path):
     orch = Orchestrator(registry)
     results = orch.run(ctx)
 
-    for name, result in results.items():
-        assert result["status"] == "not_implemented", f"{name} should be not_implemented"
+    # OnboardingAgent 已有真实实现，其余仍是占位
+    assert results["onboarding"]["status"] in ("created", "loaded")
+    for name in ["change_detector", "analyzer", "planner", "generator", "executor", "reporter"]:
+        assert results[name]["status"] == "not_implemented", f"{name} should be not_implemented"
 
 
 def test_orchestrator_agent_order():

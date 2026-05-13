@@ -70,9 +70,14 @@ def run(project: str, branch: str, base_sha: str, head_sha: str, env: str) -> No
 
 @cli.command()
 @click.option("--project", required=True, help="Path to the external business project")
-def onboard(project: str) -> None:
+@click.option("--force", is_flag=True, default=False, help="Force rebuild baseline even if one already exists")
+def onboard(project: str, force: bool) -> None:
     """Run OnboardingAgent only to build project baseline."""
-    context = TestRunContext(project_root=project, trigger_type="cli")
+    context = TestRunContext(
+        project_root=project,
+        trigger_type="cli",
+        metadata={"force_rebuild_baseline": force},
+    )
     context.ensure_context_dir()
 
     registry = _build_registry()
