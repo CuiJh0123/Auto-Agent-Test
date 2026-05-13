@@ -1,0 +1,24 @@
+# 项目配置文件示例
+# 由 OnboardingAgent 首次运行时自动生成，也可手动编辑
+
+project_name: ""
+repo_url: ""
+default_branch: main
+env: qa
+
+# 以下路径均相对于业务项目根目录
+spec_dirs:
+  - openspec/specs
+  - openspec/changes
+
+sql_dirs:
+  - backend/migrations
+  - scripts/sql
+
+config_files:
+  - backend/config.yaml
+  - deploy/docker-compose.yml
+
+code_dirs:
+  - backend
+  - frontend

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "sdd-agent"
+version = "0.1.0"
+description = "SDD Test Agent - automated integration test pipeline for SDD-based projects"
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.1",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+sdd-agent = "sdd_agent.app:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sdd_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
